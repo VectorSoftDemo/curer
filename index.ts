@@ -22,17 +22,34 @@ app.post("/sendemail", async (req, res) => {
             return res.status(400).json({ success: false, error: "Invalid recipient email" });
         }
 
+        // const transporter = nodemailer.createTransport({
+        //     host: "smtp.gmail.com",
+        //     port: 465,
+        //     secure: true,
+        //     auth: {
+        //         user: process.env.EMAIL_USER,
+        //         pass: process.env.EMAIL_PASS,
+        //     },
+        // });
+
         const transporter = nodemailer.createTransport({
-            host: "smtp.gmail.com",
-            port: 465,
-            secure: true,
+            host: "smtp.office365.com", // Outlook SMTP host
+            port: 587,                  // TLS port
+            secure: false,              // Must be false for STARTTLS
             auth: {
-                user: process.env.EMAIL_USER,
-                pass: process.env.EMAIL_PASS,
+                user: process.env.EMAIL_USER, // your full Outlook email
+                pass: process.env.EMAIL_PASS, // your Outlook app password
+            },
+            tls: {
+                ciphers: 'SSLv3', // helps with some older servers
             },
         });
 
+
         const formattedMessage = (message || "").replace(/\n/g, "<br/>");
+
+        console.log(process.env.TO_EMAIL);
+        
 
         const mailOptions = {
             from: process.env.EMAIL_USER,
